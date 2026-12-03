@@ -1,0 +1,96 @@
+# ============================================
+# .gitignore — Kotlin Multiplatform + Compose Desktop
+# IntelliJ IDEA / Android Studio / macOS / Windows
+# ============================================
+
+# --- Gradle ---
+.gradle/
+build/
+*/build/
+!src/*/build/          # garde les éventuels build scripts de source
+.gradle*
+!gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+*.log
+
+# --- Android Studio ---
+.local.properties
+.cxx/
+*.apk
+*.ap_
+*.class
+*.dex
+
+# --- Kotlin / KMP ---
+*.class
+*.jar
+!gradle-wrapper.jar
+kotlin-js-store/
+
+# --- Compose Desktop / JVM ---
+bin/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+*.dmg
+
+# --- Windows ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# --- Linux ---
+*~
+*.swp
+*.swo
+
+# --- Fichiers locaux / secrets ---
+local.properties
+*.p12
+*.jks
+*.keystore
+secrets.properties
+.env
+.env.local
+
+# --- Fichiers temporaires divers ---
+*.tmp
+*.bak
+*.backup
