@@ -27,17 +27,17 @@ L'interface est conçue pour être claire, lisible et explicable (travail d'IHM)
 
 ### Prioritaires
 
-1. **Login** — champ email/mot de passe + bouton de connexion (mocké)
-2. **Accueil** — compteurs (produits, catégories, commandes en cours) + graphe des ventes (mois/année) + graphe des
+1. **Accueil** — compteurs (produits, catégories, commandes en cours) + graphe des ventes (mois/année) + graphe des
    produits les plus vendus (Koala Plot)
-3. **Profil utilisateur** — informations du compte connecté
-4. **Produits** — tableau listant les produits : Nom, Référence, Stock, Prix
-5. **Ajout de produit** — formulaire de création
-6. **Création d'un bon de commande** — formulaire
-7. **Gestion des commandes** — liste des commandes en cours
+2. **Produits** — tableau listant les produits : Nom, Référence, Stock, Prix
+3. **Ajout de produit** — formulaire de création
+4. **Création d'un bon de commande** — formulaire
+5. **Gestion des commandes** — liste des commandes en cours
 
 ### Secondaires (si le temps le permet)
 
+- Login
+- Profil utilisateur
 - Gestion des utilisateurs
 - Gestion des bons de réception
 - Informations fournisseurs
