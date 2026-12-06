@@ -28,6 +28,13 @@ if not defined KOTLIN_CLI_BOOTSTRAP_CACHE_DIR set KOTLIN_CLI_BOOTSTRAP_CACHE_DIR
 @rem remove trailing \ if present
 if [%KOTLIN_CLI_BOOTSTRAP_CACHE_DIR:~-1%] EQU [\] set KOTLIN_CLI_BOOTSTRAP_CACHE_DIR=%KOTLIN_CLI_BOOTSTRAP_CACHE_DIR:~0,-1%
 
+@rem Amper hard-fails when JAVA_HOME points to an invalid JDK home (e.g. one ending in "\bin").
+@rem Unset it in that case so the Kotlin CLI auto-provisions a JDK instead.
+if defined JAVA_HOME if not exist "%JAVA_HOME%\bin\java.exe" if not exist "%JAVA_HOME%\bin\java" (
+    echo WARNING: JAVA_HOME="%JAVA_HOME%" is not a valid JDK home; unsetting it so the Kotlin CLI auto-provisions a JDK. 1>&2
+    set "JAVA_HOME="
+)
+
 goto :after_function_declarations
 
 REM ********** Download and extract any zip or .tar.gz archive **********
@@ -258,6 +265,16 @@ if errorlevel 1 goto fail
 
 REM ********** Launch the Kotlin CLI **********
 
+@rem Compose Desktop (Skiko) calls restricted native methods: on JDK 24+ the JVM prints
+@rem warnings (and will block them in a future JDK) unless native access is enabled.
+@rem Inject the flag automatically for `run` unless the caller already passed --jvm-args.
+set "KOTLIN_WRAPPER_ARGS=%*"
+if /i not "%~1"=="run" goto :skip_jvm_args_injection
+for /f "tokens=1*" %%a in ("%*") do set "KOTLIN_WRAPPER_REST=%%b"
+echo %* | findstr /i /c:"--jvm-args" >nul && goto :skip_jvm_args_injection
+set "KOTLIN_WRAPPER_ARGS=run --jvm-args=--enable-native-access=ALL-UNNAMED %KOTLIN_WRAPPER_REST%"
+:skip_jvm_args_injection
+
 rem Determine the correct busybox binary based on architecture
 if "%PROCESSOR_ARCHITECTURE%"=="ARM64" (
     set busybox_exe=%kotlin_cli_target_dir%\bin\busybox64a.exe
@@ -273,7 +290,7 @@ rem Also this way we can use the unified launcher script (.sh)
 set KOTLIN_CLI_WRAPPER_PATH=%~f0
 
 rem The '& call' after the app run is to avoid the "Terminate batch job (Y/N)?" prompt
-"%busybox_exe%" sh "%kotlin_cli_target_dir%\bin\launcher.sh" %* & call :exitWithErrorLevel
+"%busybox_exe%" sh "%kotlin_cli_target_dir%\bin\launcher.sh" %KOTLIN_WRAPPER_ARGS% & call :exitWithErrorLevel
 
 :exitWithErrorLevel
 @rem We use "%COMSPEC%" /d /c exit so that and/or operators work properly when calling kotlin.bat directly from a script
